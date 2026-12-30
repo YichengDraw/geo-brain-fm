@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geo-brain-fm"
+version = "0.2.0"
+description = "Lightweight geometric fixes for EEG and MEG foundation models: cap-shift protection, symmetric Riemannian alignment, and dipole-preserving readouts"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "YichengDraw" }]
+keywords = ["eeg", "meg", "bci", "foundation-models", "riemannian", "universal-brain"]
+dependencies = [
+    "numpy>=1.23",
+    "scipy>=1.9",
+]
+
+[project.urls]
+Homepage = "https://github.com/YichengDraw/geo-brain-fm"
+Repository = "https://github.com/YichengDraw/geo-brain-fm"
+Issues = "https://github.com/YichengDraw/geo-brain-fm/issues"
+
+[project.optional-dependencies]
+torch = ["torch>=2.1"]
+probe = ["torch>=2.1", "scikit-learn>=1.2"]
+atlas = ["mne>=1.6"]
+lwf = ["scikit-learn>=1.2"]
+ubm = ["torch>=2.1", "universal-brain==0.1.1; python_version >= '3.12'"]
+neuralbench = [
+    "torch>=2.1",
+    "universal-brain==0.1.1; python_version >= '3.12'",
+    "neuralbench==0.5.0; python_version >= '3.12'",
+]
+dev = ["pytest>=7", "ruff>=0.6"]
+
+[project.scripts]
+geo-brain-fm = "geo_brain_fm.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+geo_brain_fm = ["py.typed"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
